@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>闪光奇侠 · 设计参考板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08080f;
+    color: #eee;
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    padding: 30px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffd700, #ff6600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: rgba(255,255,255,0.25);
+    font-size: 13px;
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card-img {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, #0a0a20, #1a0a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img .icon {
+    font-size: 40px;
+    opacity: 0.2;
+  }
+  .card-img .badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.15);
+    color: #ffd700;
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+  }
+  .card-body {
+    padding: 16px 18px 18px;
+  }
+  .card-body h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 4px;
+  }
+  .card-body .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 8px;
+    border-radius: 8px;
+    margin-right: 4px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .tag-armor { background: rgba(100,150,255,0.1); color: #88aaff; border: 1px solid rgba(100,150,255,0.1); }
+  .tag-light { background: rgba(255,215,0,0.1); color: #ffd700; border: 1px solid rgba(255,215,0,0.1); }
+  .tag-pose { background: rgba(255,100,100,0.1); color: #ff8888; border: 1px solid rgba(255,100,100,0.1); }
+  .tag-color { background: rgba(100,255,200,0.1); color: #88ffcc; border: 1px solid rgba(100,255,200,0.1); }
+  .card-body p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+  .card-body a {
+    color: rgba(255,215,0,0.5);
+    font-size: 11px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .card-body a:hover { color: #ffd700; }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 40px 0 16px;
+    color: rgba(255,255,255,0.3);
+  }
+  .analysis {
+    background: rgba(255,215,0,0.02);
+    border: 1px solid rgba(255,215,0,0.06);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+  }
+  .analysis h3 {
+    font-size: 16px;
+    color: #ffd700;
+    margin-bottom: 12px;
+  }
+  .analysis ul {
+    list-style: none;
+    padding: 0;
+  }
+  .analysis li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+  .analysis li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: #ffd700;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>✦ 闪光奇侠 · 设计参考板</h1>
+<div class="subtitle">REFERENCE BOARD · 基于网络搜索整理的视觉方向</div>
+
+<div class="analysis">
+  <h3>⚡ 给闪光奇侠的设计方向</h3>
+  <ul>
+    <li><strong>配色</strong> — 主色：深蓝/黑 (#0a0a2a) + 金色 (#ffd700) + 红色点缀 (#cc0000)</li>
+    <li><strong>铠甲风格</strong> — 流线型科技甲，不是中世纪重甲。参考闪电线条的锐利切割</li>
+    <li><strong>比例</strong> — 倒三角身形：宽肩 + 窄腰，英雄比例约 8.5 头身</li>
+    <li><strong>动态</strong> — 站立时有能量感：披风飘动、闪电环绕、轻微不对称姿势</li>
+    <li><strong>发光</strong> — 金色纹路在铠甲上发光，眼睛淡蓝色能量光</li>
+    <li><strong>标志</strong> — 胸前闪电星徽，简洁且有辨识度</li>
+  </ul>
+</div>
+
+<div class="section-title">— 参考来源 —</div>
+<div class="grid">
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">⚡</div>
+      <div class="badge">概念设计</div>
+    </div>
+    <div class="card-body">
+      <h3>Volt-Rush 闪电英雄</h3>
+      <span class="tag tag-armor">科技甲</span>
+      <span class="tag tag-light">蓝白配色</span>
+      <span class="tag tag-pose">站立</span>
+      <p>银白高能紧身甲 + 蓝色闪电纹路，等离子手套，电池腰带。眼睛发出黄光，闪电环绕全身。</p>
+      <a href="https://www.craiyon.com/image/bgnn2_P5TdWTBJslBNccAg" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🔋</div>
+      <div class="badge">概念设计</div>
+    </div>
+    <div class="card-body">
+      <h3>Electrified Battle Armor</h3>
+      <span class="tag tag-armor">几何甲</span>
+      <span class="tag tag-light">脉冲蓝光</span>
+      <span class="tag tag-color">暗色金属</span>
+      <p>暗钢几何装甲板，电流通道呈脉冲蓝色，不对称设计，大型肩甲做引雷针，中央胸部反应堆。</p>
+      <a href="https://stockcake.com/i/electrified-battle-armor_2911524_1599686" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🗡️</div>
+      <div class="badge">概念设计</div>
+    </div>
+    <div class="card-body">
+      <h3>Electrified Knight Warrior</h3>
+      <span class="tag tag-armor">混搭甲</span>
+      <span class="tag tag-light">超自然蓝电</span>
+      <span class="tag tag-pose">持武器</span>
+      <p>中世纪铠甲 + 未来科技融合，金属甲上散发蓝色闪电，手持发光红武，漫画比例。</p>
+      <a href="https://stockcake.com/i/electrified-knight-warrior_2466543_1384760" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🌩️</div>
+      <div class="badge">概念设计</div>
+    </div>
+    <div class="card-body">
+      <h3>Storm Power Harnessed</h3>
+      <span class="tag tag-color">紫电</span>
+      <span class="tag tag-pose">站岩石</span>
+      <span class="tag tag-light">戏剧光</span>
+      <p>战士在山顶释放紫色闪电，披风飘动，剑指天空，全身环绕风暴能量。</p>
+      <a href="https://stockcake.com/i/storm-power-harnessed_2647828_1348185" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🎨</div>
+      <div class="badge">设计参考</div>
+    </div>
+    <div class="card-body">
+      <h3>Futuristic Lightning Hero</h3>
+      <span class="tag tag-armor">紧身甲</span>
+      <span class="tag tag-light">雷暴背景</span>
+      <span class="tag tag-color">蓝银配色</span>
+      <p>蓝银科技战衣，发光头盔 + 胸前标志 + 闪电爆发特效，雷暴夜空背景。</p>
+      <a href="https://pixu.ai/pixu/rf_stock_prompts/prompt/-/1e541b1c88b8378a385a4879f55a81135e027a838b460b5d8778087166efcee7_207" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🔥</div>
+      <div class="badge">备选</div>
+    </div>
+    <div class="card-body">
+      <h3>Red Lightning Hero</h3>
+      <span class="tag tag-color">红金配色</span>
+      <span class="tag tag-pose">城市背景</span>
+      <span class="tag tag-light">发光纹路</span>
+      <p>红白战衣，胸前发光 "A" 字标志，闪电从手臂延伸而出，夕阳城市天际线背景。</p>
+      <a href="https://www.craiyon.com/image/4eVxB0OKSAKJkTHXUlJmbw" target="_blank">查看原图 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">— 人体参考 —</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-img">
+      <div class="icon">🏋️</div>
+      <div class="badge">付费资源</div>
+    </div>
+    <div class="card-body">
+      <h3>750+ Hero Poses 参考图包</h3>
+      <span class="tag tag-pose">站立</span>
+      <span class="tag tag-pose">飞行动作</span>
+      <span class="tag tag-pose">格斗</span>
+      <p>真人模特拍摄，750+ 张高清动态姿势。包含正面/侧面/3/4 角度，戏剧性打光。最适合画英雄的参考。</p>
+      <a href="https://cubebrush.co/flash-studio/products/sr2tuw/750-hero-poses-reference-pictures-no-ai" target="_blank">Cubebrush →</a>
+      <a href="https://www.proko.com/tool/750-hero-poses-reference-pictures" target="_blank" style="margin-left: 10px;">Proko →</a>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px 0 20px;color:rgba(255,255,255,0.08);font-size:11px;letter-spacing:2px;">
+  闪光奇侠 · 设计参考板 | 点链接查看原图
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>临摹参考图 · 闪光奇侠</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+  }
+  #container {
+    position: relative;
+    display: inline-block;
+  }
+  #refImg {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+  #info {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: rgba(255,255,255,0.3);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <img id="refImg" src="ref.webp" alt="参考图">
+</div>
+<div id="info">参考图: OIP.webp | 大小: 14KB</div>
+
+<script>
+  const img = document.getElementById('refImg');
+  img.onload = () => {
+    document.title = `参考图 · ${img.naturalWidth}×${img.naturalHeight}`;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><title>闪光奇侠 v4 vs v5</title>
+<style>
+body { background:#111; color:#ccc; font-family:monospace; text-align:center; padding:20px; }
+h1 { color:#fa0; }
+.grid { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; }
+.card { background:#1a1a2e; border-radius:8px; padding:15px; max-width:520px; }
+.card h2 { margin:0 0 10px; }
+.card img { width:100%; border-radius:4px; }
+.stats { text-align:left; font-size:13px; line-height:1.6; margin-top:10px; }
+.good { color:#4c4; }
+.bad { color:#f44; }
+.neutral { color:#fa0; }
+</style>
+</head>
+<body>
+<h1>闪光奇侠 · v4 vs v5</h1>
+<div class="grid">
+  <div class="card">
+    <h2>v4 — 混合渲染</h2>
+    <img src="flash_hero_v4.png" alt="v4">
+    <div class="stats">
+      <span class="good">R-G 0.835</span> |
+      <span class="good">亮度 66</span> |
+      <span class="good">饱和度 142</span> |
+      <span class="good">清晰度 146</span>
+      <br><span class="neutral">平滑铺色 + 色彩抖动噪声</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>v5 — 赛璐珞+画布</h2>
+    <img src="flash_hero_v5.png" alt="v5">
+    <div class="stats">
+      <span class="bad">R-G 0.994</span> |
+      <span class="bad">亮度 41</span> |
+      <span class="neutral">饱和度 153</span> |
+      <span class="bad">清晰度 651</span>
+      <br><span class="neutral">距离场阴影 + 高光 + 画布纹理</span>
+    </div>
+  </div>
+</div>
+<p style="margin-top:30px;color:#888">截图发给我,告诉我要改进的方向</p>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>闪光奇侠 · 绘画图层预览 v2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    padding: 30px;
+  }
+  h1 { font-size: 24px; margin-bottom: 4px; letter-spacing: 2px; }
+  .sub { color: rgba(255,255,255,0.2); font-size: 13px; margin-bottom: 30px; }
+
+  .compare-row {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .compare-item {
+    flex: 1; min-width: 280px;
+  }
+  .compare-item h3 {
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    letter-spacing: 2px; font-weight: 400;
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  .compare-item img {
+    width: 100%; max-width: 474px;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    display: block;
+    background: #111;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9px; padding: 2px 8px; border-radius: 8px;
+    letter-spacing: 1px; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-v1 { background: rgba(100,150,255,0.1); color: #88aaff; border: 1px solid rgba(100,150,255,0.1); }
+  .badge-v2 { background: rgba(255,215,0,0.1); color: #ffd700; border: 1px solid rgba(255,215,0,0.1); }
+
+  .layer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .layer-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.15s;
+  }
+  .layer-card:hover { transform: translateY(-2px); }
+  .layer-card img { width: 100%; display: block; }
+  .layer-card .info { padding: 8px 12px 10px; font-size: 11px; }
+  .layer-card .name { color: #ffd700; font-weight: 600; }
+  .layer-card .detail { color: rgba(255,255,255,0.25); margin-top: 2px; font-size: 10px; letter-spacing: 0.5px; }
+
+  .section-title {
+    font-size: 16px; font-weight: 600;
+    margin: 36px 0 12px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.3);
+  }
+  .stats {
+    display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 14px 20px;
+    flex: 1; min-width: 140px;
+  }
+  .stat-card .num { font-size: 22px; font-weight: 700; color: #ffd700; }
+  .stat-card .label { font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<h1>⚡ 闪光奇侠 · 专业绘画图层</h1>
+<div class="sub">基于 OIP.webp 参考图 · v2 使用 OpenCV + 超像素分割</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="num">278</div><div class="label">色彩分区</div></div>
+  <div class="stat-card"><div class="num">7</div><div class="label">合成图层</div></div>
+  <div class="stat-card"><div class="num">2</div><div class="label">生成版本</div></div>
+  <div class="stat-card"><div class="num">300DPI</div><div class="label">输出精度</div></div>
+</div>
+
+<div class="section-title">对比</div>
+<div class="compare-row">
+  <div class="compare-item">
+    <h3>📷 参考图</h3>
+    <img src="ref.webp" alt="Reference">
+  </div>
+  <div class="compare-item">
+    <h3>🎨 v1 合成 <span class="badge badge-v1">Pillow</span></h3>
+    <img src="krita_base/preview_composite.png" alt="V1 Preview">
+  </div>
+  <div class="compare-item">
+    <h3>🎨 v2 合成 <span class="badge badge-v2">OpenCV+SLIC</span></h3>
+    <img src="krita_base/v2_preview.png" alt="V2 Preview">
+  </div>
+</div>
+
+<div class="section-title">v2 图层分解 (从下到上)</div>
+<div class="layer-grid">
+  <div class="layer-card">
+    <img src="krita_base/v2_superpixel.png" alt="Superpixel">
+    <div class="info"><div class="name">01_平滑底色</div><div class="detail">normal 100% · 278 色块</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/v2_base_color.png" alt="Base Color">
+    <div class="info"><div class="name">02_角色主色</div><div class="detail">multiply 30% · 色调统一</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/v2_shadows.png" alt="Shadows">
+    <div class="info"><div class="name">03_阴影</div><div class="detail">multiply 70% · 暗部细节</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/v2_highlights.png" alt="Highlights">
+    <div class="info"><div class="name">04_高光</div><div class="detail">screen 60% · 亮部</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/v2_lineart.png" alt="Line Art">
+    <div class="info"><div class="name">05_线稿</div><div class="detail">multiply 50% · xDoG+Canny</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/v2_mask.png" alt="Mask">
+    <div class="info"><div class="name">06_角色蒙版</div><div class="detail">normal 20% · 选区参考</div></div>
+  </div>
+</div>
+
+<div class="section-title">v1 图层分解</div>
+<div class="layer-grid">
+  <div class="layer-card">
+    <img src="krita_base/01_color_base.png" alt="Color Base">
+    <div class="info"><div class="name">底色色块</div><div class="detail">normal · 12色量化</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/02_shading_map.png" alt="Shading">
+    <div class="info"><div class="name">阴影</div><div class="detail">multiply 80%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/03_rim_light.png" alt="Rim Light">
+    <div class="info"><div class="name">轮廓光</div><div class="detail">screen 70%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/04_ambient_glow.png" alt="Glow">
+    <div class="info"><div class="name">暖光</div><div class="detail">overlay 50%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/05_lineart.png" alt="Lineart">
+    <div class="info"><div class="name">线稿</div><div class="detail">multiply 40%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/06_suit_texture.png" alt="Texture">
+    <div class="info"><div class="name">材质</div><div class="detail">soft_light 40%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/07_atmosphere.png" alt="Atmosphere">
+    <div class="info"><div class="name">雾气</div><div class="detail">screen 60%</div></div>
+  </div>
+  <div class="layer-card">
+    <img src="krita_base/reference_faded.png" alt="Reference">
+    <div class="info"><div class="name">参考图底色</div><div class="detail">normal 30%</div></div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px 0;color:rgba(255,255,255,0.08);font-size:11px;">
+  在 Krita 中导入: 工具 → 脚本 → 从文件导入 → krita_scripts/import_v2_layers.py
+</div>
+</body>
+</html>

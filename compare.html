@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head><title>闪光奇侠 进化对比</title>
+<style>
+body { background:#111; color:#ccc; font-family:monospace; text-align:center; padding:20px; }
+h1 { color:#fa0; }
+.subtitle { color:#888; margin-bottom:24px; }
+.grid { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; }
+.card { background:#1a1a2e; border-radius:8px; padding:15px; max-width:520px; width:100%; }
+.card h2 { margin:0 0 10px; font-size:16px; }
+.card img { width:100%; border-radius:4px; }
+.card .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:4px; margin-bottom:8px; }
+.badge-v4 { background:#2a2a4e; color:#88f; }
+.badge-v5 { background:#4e2a2a; color:#f88; }
+.badge-v6 { background:#2a4e2a; color:#8f8; }
+.stats { text-align:left; font-size:13px; line-height:1.6; margin-top:10px; }
+.good { color:#4c4; }
+.bad { color:#f44; }
+.neutral { color:#fa0; }
+.note { color:#888; font-size:12px; margin-top:16px; max-width:800px; margin-left:auto; margin-right:auto; }
+</style>
+</head>
+<body>
+<h1>闪光奇侠 · v4 → v5 → v6</h1>
+<div class="subtitle">v6 = HiDream-O1 AI 生成</div>
+
+<div class="grid">
+  <div class="card">
+    <h2><span class="badge badge-v4">v4</span> 混合渲染</h2>
+    <img src="flash_hero_v4.png" alt="v4" loading="lazy">
+    <div class="stats">
+      <span class="good">R-G 0.835</span> |
+      <span class="good">亮度 66</span> |
+      <span class="good">饱和度 142</span> |
+      <span class="good">清晰度 146</span>
+      <br><span class="neutral">平滑铺色 + 色彩抖动噪声</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge badge-v5">v5</span> 赛璐珞+画布</h2>
+    <img src="flash_hero_v5.png" alt="v5" loading="lazy">
+    <div class="stats">
+      <span class="bad">R-G 0.994</span> |
+      <span class="bad">亮度 41</span> |
+      <span class="neutral">饱和度 153</span> |
+      <span class="bad">清晰度 651</span>
+      <br><span class="neutral">距离场阴影 + 高光 + 画布纹理</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="badge badge-v6">v6</span> HiDream-O1 AI</h2>
+    <img src="flash_hero_v6_small.png" alt="v6" loading="lazy">
+    <div class="stats">
+      <span class="neutral">R-G 0.948</span> |
+      <span class="good">亮度 63</span> |
+      <span class="good">饱和度 141</span> |
+      <span class="neutral">清晰度 260</span>
+      <br><span class="good">1728×2304 高清 · 真实光照 · 动态姿势</span>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  v4 手工铺色+噪声抖动达到参考图指标，但多边形几何感明显。<br>
+  v5 赛璐珞阴影+画布纹理尝试增加立体感，但亮度太低、锐度过高。<br>
+  v6 HiDream-O1 生成：自然光影、丰富细节、准确姿势，指标接近参考值。
+</div>
+</body>
+</html>

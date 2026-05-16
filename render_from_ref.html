@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>重绘参考图 · 闪光奇侠</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: system-ui, sans-serif;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel h3 {
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 400;
+  }
+  canvas, img {
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  }
+  canvas {
+    background: #fff;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .controls button {
+    background: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.12);
+    color: rgba(255,215,0,0.6);
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .controls button:hover {
+    background: rgba(255,215,0,0.15);
+    color: #ffd700;
+  }
+  #status {
+    color: rgba(255,255,255,0.2);
+    font-size: 11px;
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.5;
+  }
+  #colorInfo {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: 474px;
+    margin-top: 8px;
+  }
+  .colorSample {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h3>📷 参考图</h3>
+  <img id="refImg" src="ref.webp" alt="参考图" style="width:474px;height:720px;object-fit:contain;background:#fff;">
+</div>
+
+<div class="panel">
+  <h3>🎨 Canvas 重绘</h3>
+  <canvas id="drawCanvas" width="474" height="720"></canvas>
+  <div class="controls">
+    <button id="btn-analyze">🔍 分析配色</button>
+    <button id="btn-draw">✏️ 自动绘制</button>
+    <button id="btn-save">💾 保存</button>
+    <button id="btn-refine">🎯 细化</button>
+  </div>
+  <div id="colorInfo"></div>
+  <div id="status">点击「分析配色」读取参考图色彩信息</div>
+</div>
+
+<script>
+const img = document.getElementById('refImg');
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+
+const W = 474, H = 720;
+
+img.onload = () => {
+  document.getElementById('status').textContent = `参考图已加载: ${img.naturalWidth}×${img.naturalHeight}`;
+};
+
+// ---- 分析配色 ----
+document.getElementById('btn-analyze').addEventListener('click', () => {
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, 0, 0, W, H);
+
+  const gridSize = 20;
+  const cols = Math.ceil(W / gridSize);
+  const rows = Math.ceil(H / gridSize);
+  const colors = [];
+  const colorDiv = document.getElementById('colorInfo');
+  colorDiv.innerHTML = '';
+
+  for (let r = 0; r < rows; r++) {
+    for (let col = 0; col < cols; col++) {
+      const x = col * gridSize;
+      const y = r * gridSize;
+      const pixel = cx.getImageData(x, y, gridSize, gridSize);
+      let tr = 0, tg = 0, tb = 0, count = 0;
+      for (let i = 0; i < pixel.data.length; i += 4) {
+        tr += pixel.data[i];
+        tg += pixel.data[i+1];
+        tb += pixel.data[i+2];
+        count++;
+      }
+      const rr = Math.round(tr/count), gg = Math.round(tg/count), bb = Math.round(tb/count);
+      colors.push({x, y, r: rr, g: gg, b: bb});
+
+      const el = document.createElement('div');
+      el.className = 'colorSample';
+      el.style.background = `rgb(${rr},${gg},${bb})`;
+      el.title = `(${x},${y}) rgb(${rr},${gg},${bb})`;
+      colorDiv.appendChild(el);
+    }
+  }
+
+  // Analyze dominant color regions
+  const topColors = analyzeDominantColors(colors);
+  let statusText = `已分析 ${colors.length} 个区域 · 主要色调: `;
+  topColors.slice(0, 5).forEach((c, i) => {
+    statusText += `[rgb(${c.r},${c.g},${c.b})] `;
+  });
+  document.getElementById('status').textContent = statusText;
+});
+
+function analyzeDominantColors(colors) {
+  // Simple quantization
+  const buckets = {};
+  colors.forEach(c => {
+    const qr = Math.round(c.r / 32) * 32;
+    const qg = Math.round(c.g / 32) * 32;
+    const qb = Math.round(c.b / 32) * 32;
+    const key = `${qr},${qg},${qb}`;
+    if (!buckets[key]) buckets[key] = { r: qr, g: qg, b: qb, count: 0 };
+    buckets[key].count++;
+  });
+  return Object.values(buckets).sort((a, b) => b.count - a.count);
+}
+
+// ---- 自动绘制 ----
+document.getElementById('btn-draw').addEventListener('click', () => {
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, 0, 0, W, H);
+  const imageData = cx.getImageData(0, 0, W, H);
+  const data = imageData.data;
+
+  // Draw pixel by pixel with artistic rendering
+  const blockSize = 4;
+  ctx.clearRect(0, 0, W, H);
+
+  for (let y = 0; y < H; y += blockSize) {
+    for (let x = 0; x < W; x += blockSize) {
+      const i = (y * W + x) * 4;
+      ctx.fillStyle = `rgb(${data[i]},${data[i+1]},${data[i+2]})`;
+      ctx.globalAlpha = 0.9;
+      ctx.fillRect(x, y, blockSize, blockSize);
+    }
+  }
+
+  // Smooth pass
+  ctx.globalAlpha = 1;
+  ctx.filter = 'blur(1px)';
+  ctx.drawImage(canvas, 0, 0);
+  ctx.filter = 'none';
+
+  document.getElementById('status').textContent = '✅ 基础绘制完成 · 点击「细化」增加细节';
+});
+
+// ---- 细化 ----
+document.getElementById('btn-refine').addEventListener('click', () => {
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, 0, 0, W, H);
+  const srcData = cx.getImageData(0, 0, W, H).data;
+
+  // Edge detection + detail enhancement
+  const blockSize = 2;
+  for (let y = 0; y < H; y += blockSize) {
+    for (let x = 0; x < W; x += blockSize) {
+      const i = (y * W + x) * 4;
+      // Edge detection - compare with neighbors
+      let edge = 0;
+      if (x > 0 && x < W - 1 && y > 0 && y < H - 1) {
+        const ni = ((y + 1) * W + x) * 4;
+        const pi = ((y - 1) * W + x) * 4;
+        edge = Math.abs(srcData[i] - srcData[ni]) + Math.abs(srcData[ni] - srcData[pi]);
+        edge = Math.min(1, edge / 200);
+      }
+
+      // Blend between block and pixel rendering based on edge
+      if (edge > 0.3) {
+        ctx.fillStyle = `rgb(${srcData[i]},${srcData[i+1]},${srcData[i+2]})`;
+        ctx.fillRect(x, y, blockSize, blockSize);
+      }
+    }
+  }
+
+  // Final soft pass
+  ctx.filter = 'blur(0.5px)';
+  ctx.drawImage(canvas, 0, 0);
+  ctx.filter = 'none';
+
+  document.getElementById('status').textContent = '✨ 细化完成 · 边缘增强已应用';
+});
+
+// ---- 保存 ----
+document.getElementById('btn-save').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.download = 'flash_hero_from_ref.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  document.getElementById('status').textContent = '💾 已保存 PNG';
+});
+</script>
+</body>
+</html>

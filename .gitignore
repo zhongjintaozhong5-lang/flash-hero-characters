@@ -1,0 +1,32 @@
+# Images
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+
+# Video
+*.mp4
+*.avi
+*.mov
+
+# Installers
+*.exe
+*.msi
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Node
+node_modules/
+
+# Krita
+Krita*/
+krita_scripts/
+krita_base/
+
+# Config
+package-lock.json
+package.json

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>闪光奇侠 · 绘制过程</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    padding: 30px;
+    text-align: center;
+  }
+  h1 { font-size: 24px; margin-bottom: 20px; letter-spacing: 2px; }
+  .comp {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .comp-item {
+    flex: 1; min-width: 280px; max-width: 474px;
+  }
+  .comp-item h3 {
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    letter-spacing: 2px; font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .comp-item img {
+    width: 100%; border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    background: #111;
+  }
+  .ref { border: 1px solid rgba(255,215,0,0.15); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .step-card img { width: 100%; display: block; }
+  .step-card .label {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  .section-title {
+    font-size: 16px; font-weight: 600;
+    margin: 40px 0 12px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.3);
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<h1>⚡ 闪光奇侠 · 笔触绘画引擎 v2</h1>
+
+<div class="comp">
+  <div class="comp-item">
+    <h3>参考图 (质量目标)</h3>
+    <img src="ref.webp" class="ref">
+  </div>
+  <div class="comp-item">
+    <h3>✨ 最终输出</h3>
+    <img src="flash_hero_painted_v2.png">
+  </div>
+</div>
+
+<div class="section-title">绘制过程</div>
+<div class="steps">
+  <div class="step-card"><img src="paint_engine_v2.py" alt="step1"><div class="label">代码生成 · 背景</div></div>
+  <div class="step-card"><img src="flash_hero_painted_v2.png" alt="final"><div class="label">最终合成</div></div>
+</div>
+
+<div style="padding:30px 0;color:rgba(255,255,255,0.08);font-size:11px;">
+  闪光奇侠 · 从零绘制，非图片处理
+</div>
+</body>
+</html>

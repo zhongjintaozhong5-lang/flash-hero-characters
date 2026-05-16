@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>闪光奇侠 · 角色画廊</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #080808;
+    color: #fff;
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffd700, #ff6600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 4px;
+  }
+  .subtitle {
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    letter-spacing: 6px;
+    margin-top: 6px;
+  }
+  .nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: rgba(255,215,0,0.5);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border: 1px solid rgba(255,215,0,0.1);
+    border-radius: 20px;
+    transition: all 0.3s;
+  }
+  .nav-links a:hover {
+    color: #ffd700;
+    border-color: rgba(255,215,0,0.3);
+  }
+  .section-tag {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 30px 0 10px;
+    color: rgba(255,255,255,0.15);
+  }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 30px 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .card {
+    width: 320px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .card-info {
+    padding: 14px 18px 18px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .card-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .card-role {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    opacity: 0.4;
+  }
+  .hero .card-name { color: #ffd700; }
+  .hero { border-color: rgba(255,215,0,0.08); }
+  .villain { border-color: rgba(255,34,68,0.08); }
+  .villain .card-name { color: #ff4466; }
+  .partner .card-name { color: #66eeff; }
+  .partner { border-color: rgba(102,238,255,0.08); }
+  .card-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ 闪光奇侠 · 角色画廊 ✦</h1>
+  <div class="subtitle">FLASH HERO · CHARACTER GALLERY</div>
+  <div class="nav-links">
+    <a href="https://zhongjintaozhong5-lang.github.io/flash-hero/">← 返回主页</a>
+    <a href="https://zhongjintaozhong5-lang.github.io/flash-hero/story.html">英雄故事</a>
+    <a href="#" onclick="document.getElementById('scripts-info').style.display='block';return false;">Krita 脚本</a>
+  </div>
+</header>
+
+<div class="section-tag">— 英雄与伙伴 —</div>
+<div class="gallery">
+  <div class="card hero">
+    <svg viewBox="0 0 600 900" width="320" height="480"><use href="flash_hero.svg#svgView"/></svg>
+    <object data="flash_hero.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">⚡ 闪光奇侠</div>
+      <div class="card-role">FLASH HERO · 凌天</div>
+      <div class="card-desc">光子操控 · 光速移动 · 能量爆破</div>
+    </div>
+  </div>
+
+  <div class="card partner">
+    <object data="dark_knight.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">🌑 暗夜骑士</div>
+      <div class="card-role">DARK KNIGHT · 夜锋</div>
+      <div class="card-desc">暗影潜行 · 战术装甲 · 影刃</div>
+    </div>
+  </div>
+
+  <div class="card partner">
+    <object data="ice_sweetheart.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">❄ 寒冰甜心</div>
+      <div class="card-role">ICE SWEETHEART · 白霜</div>
+      <div class="card-desc">冰霜操控 · 冰晶护盾 · 治愈</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-tag">— 暗影教廷 · 反派 — <span style="color:#aa00ff;">★ 新角色</span></div>
+<div class="gallery">
+  <div class="card villain">
+    <object data="bay_doctor.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">🧪 海湾博士</div>
+      <div class="card-role">BAY DOCTOR · 海寂</div>
+      <div class="card-desc">暗物质操控 · 暗影教廷首领 · 前导师</div>
+    </div>
+  </div>
+
+  <div class="card villain">
+    <object data="iron_general.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">⚙ 铁血将军</div>
+      <div class="card-role">IRON BLOOD GENERAL</div>
+      <div class="card-desc">半机械改造 · S级战斗兵器 · 机械臂</div>
+    </div>
+  </div>
+
+  <div class="card villain">
+    <object data="phantom_witch.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">🔮 幻影女巫</div>
+      <div class="card-role">PHANTOM WITCH</div>
+      <div class="card-desc">精神操控 · 幻术大师 · 真容未知</div>
+    </div>
+  </div>
+
+  <div class="card villain">
+    <object data="hell_hound.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">🔥 炼狱犬</div>
+      <div class="card-role">HELL HOUND</div>
+      <div class="card-desc">暗物质兽 · 群体出没 · 生化兵器</div>
+    </div>
+  </div>
+
+  <div class="card villain">
+    <object data="shadow_beast.svg" type="image/svg+xml" width="320" height="480"></object>
+    <div class="card-info">
+      <div class="card-name">🌩 暗影雷兽</div>
+      <div class="card-role">SHADOW BEAST · 雷煞</div>
+      <div class="card-desc">雷电操控 · 暗影之力 · 远古生物</div>
+    </div>
+  </div>
+</div>
+
+<div id="scripts-info" style="display:none;text-align:center;padding:20px;margin:20px;background:rgba(150,0,255,0.05);border:1px solid rgba(150,0,255,0.15);border-radius:12px;">
+  <p style="color:#aa00ff;font-size:14px;font-weight:bold;letter-spacing:2px;">⚡ Krita 自动化脚本</p>
+  <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:6px;">
+    D:\flash-hero-characters\krita_scripts\auto_setup.py
+  </p>
+  <p style="color:rgba(255,255,255,0.3);font-size:11px;margin-top:4px;">
+    功能：一键创建绘画图层 · 导出 PNG · 批量处理
+  </p>
+</div>
+
+<div style="text-align:center;padding:20px 0 50px;color:rgba(255,255,255,0.08);font-size:11px;letter-spacing:2px;">
+  闪光奇侠 · 2026 | 以光之名 · 守护不息
+</div>
+</body>
+</html>
